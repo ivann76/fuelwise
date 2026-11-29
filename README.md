@@ -5,24 +5,20 @@ Open index.html in your browser, or open the folder in VS Code and use Live Serv
 Files:
 - index.html: page layout and form
 - style.css: responsive design
-- app.js: records, tank calculation, brand comparison, suggestions, backup import/export
+- app.js: records, charts, local saving, backup import/export
 
 Records are saved in browser localStorage, separately for each browser and website address. Export backups before clearing browser data. Google Fonts requires an internet connection; fallback fonts work offline.
 
-## How tanks are measured (v2)
+For comparison, enter litres filled, then finish the tank with distance driven. Efficiency = total completed kilometres / total completed litres for each brand. Use similar starting and ending fuel levels.
 
-1. Fill to full (nozzle click-off) and tap **Fill up & finish tank** (the "+" button on phone). Enter the odometer, brand, litres and cost.
-2. A tank runs from one full fill-up to the next full fill-up. The next full fill-up finishes the open tank automatically: km = odometer difference, litres = everything added since the start fill. There is no distance to type in.
-3. The tank is credited to the brand it started with. Top-ups (not filled to full) are allowed; their litres are added to the tank.
-4. Brand result = total km ÷ total litres across its tanks. RM per km uses the price paid for that brand's fill-up.
+Mobile update: sticky navigation, stacked history cards, full-width action button, one-column scrollable forms, larger touch targets, decimal keyboards, and an SVG petrol pump logo/favicon.
 
-Accuracy rules:
-- A brand is ranked only after 3 counted tanks, and a winner is named only when two brands have 3+ tanks. If the gap is inside the tank-to-tank spread, it says "too close to call".
-- Tanks with top-ups of another brand are marked "Mixed fuel" and skipped.
-- "Clean tanks only" (optional) also skips the first tank after switching brands, because of leftover fuel from the old brand.
-- Brands are compared within one fuel grade only (default RON 95).
-- "Fill next" suggests the brand with the least data (ties: the one used longest ago). Use "Skip" for brands you can't get nearby.
+Phone navigation: Overview and Fuel history are fixed to the bottom, with active indicators and safe-area padding.
 
-Old records from version 1 have no odometer, so they are kept aside in your backup and not used for comparison.
+Mobile fill-up action: tap the central plus button between Overview and Fuel history.
 
-Home Screen app: host the folder on any https site (GitHub Pages, Netlify, Cloudflare Pages), open it in Safari on iPhone, then Share > Add to Home Screen. The Home Screen app has its own storage, separate from Safari, so use Export backup in Safari and Import in the app once.
+Design refresh (iPhone 16 Pro Max): safe-area aware layout for the Dynamic Island and home bar, floating bottom navigation with a raised "+" button, a hero distance card, the fill-up form as a slide-up bottom sheet, 16px inputs (no iOS zoom), and Add-to-Home-Screen support (apple-touch-icon.png + manifest.webmanifest).
+
+Monthly totals: "Fuel logged" and "Fuel spend" follow the month picker above the stats. It defaults to the current month, so a new month starts at zero automatically. Older months are never deleted: pick any month (or All time) to see its totals.
+
+Home Screen app: host the folder on any https site (GitHub Pages, Netlify, Cloudflare Pages), open it in Safari on iPhone, then Share > Add to Home Screen. It opens full-screen with the Fuelwise icon. Note: the Home Screen app has its own storage, separate from Safari, so use Export backup in Safari and Import in the app once.
