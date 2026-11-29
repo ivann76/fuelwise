@@ -268,3 +268,25 @@ button:focus-visible,a:focus-visible{outline:3px solid #a2bc70;outline-offset:3p
   aside{position:static}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* ---------- v2: odometer tracking additions ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.barrow.thin .bar{opacity:.45}
+.barrow b small.rng{display:block;margin-top:2px;font-weight:400}
+.chart-note{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chart-note .textbutton{padding:6px 10px;min-height:36px;font-size:12px;background:#eef3ea;white-space:nowrap}
+.tip .textbutton{margin:6px 6px 0 -10px;padding:6px 10px;min-height:36px;font-size:13px}
+.status.warn{color:#9a6a1f;background:#fbf0d9}
+.status.open{color:#3d6a8f;background:#e6f0f8}
+.preview{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--green-soft);color:var(--green-deep);font-size:13px;line-height:1.6}
+.preview b{color:var(--green-deep)}
+#legacy-banner{background:#eef3e8;color:#5d6e55;border:1px solid #e0e8d8;border-radius:12px;margin-bottom:20px;padding:12px 18px;font-size:13px}
+@media(min-width:801px){.barrow{grid-template-columns:92px 1fr 96px}}
+@media(max-width:800px){
+  .barrow{grid-template-columns:74px minmax(0,1fr) 88px}
+  .filters{width:100%}.filters select{flex:1;min-width:0;min-height:46px;font-size:15px;border-radius:12px}
+  .chart-note{flex-direction:column;align-items:flex-start}
+  .tip .textbutton{margin-left:0}
+  #legacy-banner{line-height:1.6}#legacy-banner .textbutton{display:block;background:none;margin:2px 0 0;padding:8px 0}
+}
+@media(max-width:380px){.barrow{grid-template-columns:62px minmax(0,1fr) 80px}}
