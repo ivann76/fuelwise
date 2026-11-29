@@ -31,3 +31,12 @@ The dashboard compares all-time completed tanks within one grade (defaults to RO
 
 ### Mobile layout update
 The interface uses fluid cards, stacked chart rows, safe-area-aware bottom navigation and a scrollable mobile form. No record fields, storage keys, backup formats or analytics logic were changed. Deploy to the same origin and export a backup before replacing files.
+
+## Distance-first comparison
+Choose a common refill volume (default 40 L). Estimated distance = total completed distance / total completed litres × selected volume. Adjusted range uses the same existing sample-weighted ranking. The dashboard average distance is actual mean distance per completed record; history shows actual recorded distance. Estimates are not guaranteed tank range. No record or backup changes.
+
+## Weighted evidence edition
+
+The underlying cumulative ratio was already weighted by litres in the Distance Edition. This update retains that calculation and adds evidence thresholds based on all three dimensions (completed records, logged litres, logged kilometres). Minimum for a candidate: 3 records, 90 L, 900 km. Collection target: 5 records, 150 L, 1500 km. These are configurable heuristics in analytics.js, not statistical confidence levels. Progress is the minimum of the three target fractions; recommendations prioritize the lowest progress, then record count, litres, distance and name. An active record for the selected grade takes precedence. Range differences use adjusted estimates among eligible brands only. Auto refill amount is the mean logged refill volume for the selected grade, including active fills, with 40 L as the empty-data fallback. Fixed and custom volumes are also available. All analytics are read-only. No storage or backup migration.
+
+Important: logged litres are purchased fuel, not measured consumption. Unequal fuel levels, partial fills, mixed brands, routes and driving conditions can bias results. Full-to-full is a more accurate measurement method, but the current schema cannot identify full refills or automatically attribute the next refill volume to the preceding driving interval. The application therefore continues to use logged litres as a proxy and does not reinterpret historical records.
