@@ -268,3 +268,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #a2bc70;outline-offset:3p
   aside{position:static}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Brand evidence and next-refill cards */
+.analytics-grid { margin-bottom: 20px; }
+.brand-result { display:flex; justify-content:space-between; gap:12px; padding:13px 0; border-bottom:1px solid #e4ebe2; }
+.brand-result small { display:block; margin-top:4px; font-size:12px; color:#64736a; }
+.brand-metrics { text-align:right; flex-shrink:0; }
+.next-card h3 { font-size:24px; margin:12px 0; color:#236b49; }
+.next-card p { line-height:1.6; }

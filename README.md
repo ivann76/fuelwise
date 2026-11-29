@@ -22,3 +22,9 @@ Design refresh (iPhone 16 Pro Max): safe-area aware layout for the Dynamic Islan
 Monthly totals: "Fuel logged" and "Fuel spend" follow the month picker above the stats. It defaults to the current month, so a new month starts at zero automatically. Older months are never deleted: pick any month (or All time) to see its totals.
 
 Home Screen app: host the folder on any https site (GitHub Pages, Netlify, Cloudflare Pages), open it in Safari on iPhone, then Share > Add to Home Screen. It opens full-screen with the Fuelwise icon. Note: the Home Screen app has its own storage, separate from Safari, so use Export backup in Safari and Import in the app once.
+
+## Brand analytics update
+
+No migration: storage key `fuelwise.records.v1`, record fields, and JSON backup version 1 remain unchanged. Export a backup before replacing files. Deploy to the same origin (scheme, hostname and port) and open in the same browser/profile or installed app to retain local storage; otherwise import the backup. Replace all project files, including the new analytics.js. Refresh the page after deployment.
+
+The dashboard compares all-time completed tanks within one grade (defaults to RON 95). Monthly spend and fuel totals are unchanged. Raw efficiency is total distance / total litres. Adjusted ranking shrinks each brand toward the overall grade average with a prior equal to two average-sized tanks; it is a heuristic, not a confidence interval. At least 3 completed tanks are needed to become a candidate, and 5 is the initial collection target. Next refill suggestions prioritize the least-sampled brand (alphabetical tie-break), and pause when a tank of the selected grade is in progress. Custom brands are included once logged. Compare similar routes and starting/ending fuel levels; the app cannot identify mixed fuel, driving conditions or actual fuel consumed from the existing fields.
