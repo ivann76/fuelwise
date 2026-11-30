@@ -1,1 +1,411 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fuelwise"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><title>Fuelwise — Make every litre count</title><meta name="description" content="Your personal petrol journal. Track tanks, compare brands and discover what takes you further."><meta name="theme-color" content="#f5f8f3"><link rel="icon" type="image/svg+xml" href="fuel-pump.svg"><link rel="stylesheet" href="style.css?v=weighted2"></head><body><aside><a class="logo" href="#" aria-label="Fuelwise home"><img src="fuel-pump.svg" alt="" width="40" height="40"><span>fuelwise<span class="dot">.</span></span></a><div class="navlabel">YOUR WORKSPACE</div><nav class="page-navigation" aria-label="Main navigation"><button class="nav active" data-page="dashboard" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></button><button type="button" class="nav-add" id="nav-add" aria-label="Log a fill-up" title="Log a fill-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="nav" data-page="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Fuel history</span></button></nav><div class="sidebar-bottom"><div class="smallcar">▱</div><b>Your car, better understood.</b><p>A little tracking.<br>A lot more insight.</p><span class="localbadge">◉ Saved on this device</span></div></aside><main><header><span>Personal fuel tracker</span><div><button class="textbutton" id="import">Import</button><button class="textbutton" id="export"><span aria-hidden="true">↥ </span><span class="export-label">Export backup</span></button><span class="avatar">JC</span></div></header><section class="heading"><div><div class="eyebrow">GO FURTHER, FILL SMARTER</div><h1 id="page-title">Your fuel, at a glance<span>.</span></h1><p>Every fill-up tells a story. Find out which petrol takes you further.</p></div><button class="primary" id="add">＋ Log a fill-up</button></section><div id="demo-banner" hidden></div><div class="monthbar"><label for="month-filter">Fuel logged &amp; spend for</label><select id="month-filter" aria-label="Choose month for fuel logged and fuel spend"></select></div><section class="stats" id="stats"></section><div id="dashboard"><section class="middle"><article class="card comparison"><div class="cardhead"><div><h2>Which brand goes further?</h2><p>Estimated driving distance for the same amount of petrol</p></div><div class="range-controls"><label>Fuel grade<select id="grade-filter" aria-label="Filter comparison by fuel grade"><option>RON 95</option><option>RON 97</option><option>RON 98</option><option>Diesel</option><option>Other</option></select></label><label>Refill amount<select id="range-volume" aria-label="Refill amount"><option id="auto-volume" value="auto" selected>Auto · average refill</option><option value="20">20 L</option><option value="30">30 L</option><option value="35">35 L</option><option value="40">40 L</option><option value="45">45 L</option><option value="50">50 L</option><option value="60">60 L</option><option value="custom">Custom amount</option></select></label><label id="custom-volume-label" hidden>Custom litres<input id="custom-volume" type="number" inputmode="decimal" min="0.01" max="10000" step="0.01" value="40"></label></div></div><div id="chart"></div><div class="chart-note" id="range-note"></div></article><article class="insight"><div class="insight-label">✧ &nbsp; THE FUELWISE TAKE</div><div id="insight"></div><div class="insight-bottom">YOUR DRIVE. YOUR DATA.</div></article></section><section class="bottomgrid analytics-grid"><article class="card"><div class="cardhead"><div><h2>Brand performance summary</h2><p>All brands, including those you have not tested</p></div></div><div id="brand-summary"></div><p class="chart-note">Adjusted range blends cumulative distance per litre with your overall grade average (two typical tanks of prior weight). Candidate minimum: 3 records, 90 L and 900 km. Collection target: 5 records, 150 L and 1,500 km. All three thresholds must be met. These are collection heuristics, not statistical guarantees.</p></article><article class="card next-card"><div class="cardhead"><div><h2>Next refill suggestion</h2><p>Balance your driving data</p></div></div><div id="next-brand"></div><p class="chart-note">Keep routes, fuel level, tyre pressure and driving habits comparable. Do not run the tank dry.</p></article></section><section class="bottomgrid"><article class="card current"><div class="cardhead"><h2>On the road</h2><span class="tag">Current tanks</span></div><div id="current"></div></article><article class="tip"><span class="tipicon">◎</span><h3>A fairer fuel comparison</h3><p>Use the same car and fuel grade, with similar routes and driving habits. Compare several tanks before choosing a favourite.</p><p class="small">For existing records, start and finish at a similar fuel level. Full-to-full refuelling is more accurate: the next full refill measures fuel used since the previous full refill. This app cannot automatically identify full refills or mixed brands from existing records. Never run the tank dry.</p></article></section></div><section class="card history"><div class="cardhead"><div><h2 id="history-title">Recent fill-ups</h2><p>Your journey, one tank at a time.</p></div><button class="textbutton" id="viewall">View all records</button></div><div class="tablewrap"><table><thead><tr><th>DATE</th><th>PETROL BRAND</th><th>FUEL</th><th>DISTANCE</th><th>COST</th><th>STATUS / ACTIONS</th></tr></thead><tbody id="records"></tbody></table></div><div id="empty"></div></section><footer><span>Made for the miles ahead.</span><span>Fuelwise · Your personal petrol journal</span></footer></main><dialog id="modal"><form id="record-form"><div class="cardhead"><h2 id="modal-title">Log a fill-up</h2><button type="button" class="close" id="close" aria-label="Close">×</button></div><p class="formintro">Start tracking a tank, or add a completed one.</p><input type="hidden" id="record-id"><div class="fields"><label>Date<input type="date" id="date" required></label><label>Petrol brand<select id="brand"><option>Petronas</option><option>Shell</option><option>Petron</option><option>Caltex</option><option>BHPetrol</option><option>Other</option></select></label><label id="custom-label" hidden>Other brand name<input id="custom" maxlength="50"></label><label>Fuel grade<select id="grade"><option>RON 95</option><option>RON 97</option><option>RON 98</option><option>Diesel</option><option>Other</option></select></label><label>Litres filled (L)<input inputmode="decimal" type="number" id="litres" min="0.01" max="10000" step="0.01" required placeholder="e.g. 35.00"></label><label>Total cost (RM) · optional<input inputmode="decimal" type="number" id="cost" min="0" step="0.01" placeholder="e.g. 71.75"></label><label>Status<select id="status"><option value="active">In progress</option><option value="complete">Completed</option></select></label><label id="km-label" hidden>Distance driven on this fuel (km)<input inputmode="decimal" type="number" id="km" min="0.1" max="100000" step="0.1" placeholder="e.g. 450"></label><label class="wide">Notes · optional<input id="notes" maxlength="300" placeholder="e.g. Mostly city driving"></label></div><p class="small">Enter the distance driven since this fill-up. A similar starting and ending fuel level gives a better estimate.</p><div id="form-error" role="alert"></div><button class="primary save" type="submit">Save record</button></form></dialog><input type="file" accept="application/json,.json" id="file" hidden><div id="toast" role="status"></div><script src="analytics.js?v=weighted2"></script><script src="app.js?v=weighted2"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fuelwise"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiMxZjZiNDkiLz48cGF0aCBkPSJNMTIgMzZWMTJoMTh2MjRNMTAgMzZoMjNNMTYgMTZoMTB2MTBIMTZ6TTMwIDIwaDRsNCA1djhxMCA0LTQgNHQtNC00IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg=="><title>Fuelwise — Make every litre count</title><meta name="description" content="Your personal petrol journal. Track tanks, compare brands and discover what takes you further."><meta name="theme-color" content="#f5f8f3"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiMxZjZiNDkiLz48cGF0aCBkPSJNMTIgMzZWMTJoMTh2MjRNMTAgMzZoMjNNMTYgMTZoMTB2MTBIMTZ6TTMwIDIwaDRsNCA1djhxMCA0LTQgNHQtNC00IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg=="><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+/* ---------- Tokens ---------- */
+:root{
+  --green:#1f6b49;--green-deep:#154d35;--green-soft:#edf5eb;--leaf:#58a574;
+  --ink:#1c2826;--muted:#76807b;--line:#e6ebe5;--bg:#f5f8f3;--card:#fff;
+  --radius:16px;--shadow:0 1px 2px #1c28260a,0 6px 20px #1c28260a;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button{cursor:pointer;touch-action:manipulation;transition:filter .15s,transform .15s,background .15s}
+@media(hover:hover){button:hover{filter:brightness(.96)}}
+button:active{transform:scale(.97)}
+p{line-height:1.6}
+main,.middle>*,.bottomgrid>*,.stats>*{min-width:0}
+
+/* ---------- Sidebar ---------- */
+aside{position:fixed;width:236px;background:#fff;height:100vh;border-right:1px solid var(--line);padding:39px 25px}
+.logo{display:flex;gap:10px;text-decoration:none;color:var(--green);font:800 28px Manrope,sans-serif;align-items:center;letter-spacing:-.5px}
+.logo span{color:var(--ink)}.logo .dot,h1 span{color:var(--leaf)}
+.logo img{display:block;flex-shrink:0;border-radius:12px}
+.navlabel{font-size:11px;letter-spacing:1.8px;color:#969e98;margin:52px 12px 16px}
+.nav{display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;padding:14px 16px;width:100%;border-radius:12px;margin-bottom:8px;color:#6d7772;font-size:15px;min-height:44px}
+.nav svg{width:20px;height:20px;flex-shrink:0}
+.nav.active{background:var(--green-soft);color:var(--green);font-weight:700}
+.nav-add{display:none}
+.sidebar-bottom{position:absolute;bottom:32px;left:30px;right:25px;font-size:14px}
+.sidebar-bottom b{font-size:14px}.sidebar-bottom p{color:var(--muted);line-height:1.8}
+.smallcar{font-size:40px;color:var(--green);margin-bottom:15px}
+.localbadge{font-size:12px;display:block;border-top:1px solid var(--line);padding-top:20px;color:#738178}
+
+/* ---------- Main ---------- */
+main{margin-left:236px;padding:0 46px 20px;max-width:1800px}
+header{height:88px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:#808a83;font-size:14px}
+header>div{display:flex;gap:14px;align-items:center}
+.avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#e4ecd6,#d3e2c4);color:#4a5f40;font-size:12px;font-weight:700}
+.textbutton{background:transparent;border:0;color:#617269;font-size:14px;padding:8px 10px;border-radius:8px;min-height:40px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:36px 0 28px;gap:20px}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:#7b8b79}
+h1{font:800 clamp(26px,2.6vw,38px)/1.15 Manrope,sans-serif;letter-spacing:-1.3px;margin:12px 0 10px}
+.heading p{font-size:15px;color:var(--muted);margin:0}
+.primary{background:linear-gradient(180deg,#2a7a55,var(--green));color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 6px 16px #1f6b4933;min-height:48px}
+
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:20px 22px;position:relative;box-shadow:var(--shadow)}
+.stat-label{font-size:14px;color:#7c867e}
+.stat-value{font:800 29px Manrope,sans-serif;margin:16px 0 6px;letter-spacing:-1px}
+.stat-value span{font:400 13px 'DM Sans';color:#8b938d;letter-spacing:0;margin-left:5px}
+.stat small{font-size:12px;color:#889089}
+.stat-icon{position:absolute;right:18px;top:16px;color:#73967c;background:#f1f5ee;padding:6px 10px;border-radius:10px}
+
+/* ---------- Month picker ---------- */
+.monthbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:-6px 0 12px}
+.monthbar label{font-size:13px;color:var(--muted);flex-direction:row;gap:0;font-weight:400}
+.monthbar select{font-weight:600;color:var(--green);background-color:#fff;border-color:#d5e2d0;min-height:40px}
+
+/* ---------- Cards ---------- */
+.middle{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(250px,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:22px 24px}
+h2{font:700 17px Manrope,sans-serif;letter-spacing:-.4px;margin:0}
+.cardhead p{color:var(--muted);font-size:13px;margin:6px 0 0}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23768078' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;padding:10px 32px 10px 14px;border:1px solid var(--line);border-radius:10px;color:#55635a;font-size:13px}
+#chart{padding:6px 24px 18px;min-height:231px}
+.barrow{display:grid;grid-template-columns:88px 1fr 70px;align-items:center;gap:13px;margin:16px 0;font-size:13px}
+.bartrack{height:24px;background:repeating-linear-gradient(90deg,#eef2ec 0,#eef2ec 1px,transparent 1px,transparent 25%);border-bottom:1px solid #edf0eb}
+.bar{height:100%;min-width:3px;border-radius:0 8px 8px 0;background:#9bb49a;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar.best{background:linear-gradient(90deg,#2b7a55,#3c9468)}
+.barrow small{color:#839080;font-size:11px}
+.chart-note{border-top:1px solid var(--line);font-size:12px;color:#899186;padding:14px 24px}
+.insight{background:linear-gradient(145deg,#2a6e4b,#154d35);color:#fff;border-radius:var(--radius);padding:26px;position:relative;overflow:hidden;box-shadow:0 10px 28px #154d3533}
+.insight:after{content:'◎';position:absolute;font-size:190px;right:-48px;bottom:-78px;color:#ffffff12}
+.insight-label{font-size:11px;letter-spacing:1.5px;color:#b9dcc4;font-weight:700}
+.insight h3{font:800 27px/1.15 Manrope,sans-serif;margin:22px 0 12px;color:#fff;letter-spacing:-1px}
+.insight p{font-size:14px;color:#d3e8da}
+.insight b{color:#fff}
+.insight .small{color:#a9cdb6!important}
+.insight-bottom{font-size:10px;letter-spacing:1.8px;margin-top:26px;color:#8fbca0}
+.bottomgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin:22px 0}
+.tag{font-size:11px;color:#6f8a6a;background:#eef5e8;padding:6px 10px;border-radius:20px}
+#current{padding:0 24px 20px}
+.tank{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:15px 0;gap:12px}
+.tank p{margin:4px 0;color:#879184;font-size:13px}.tank b{font-size:14px}
+.finish{border:1px solid #cddbc9;color:var(--green);background:#fff;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;min-height:44px}
+.tip{padding:22px 26px;background:#eef3e8;border:1px solid #e3eadb;border-radius:var(--radius);position:relative}
+.tip h3{font-size:15px;margin:0 0 9px}
+.tip p{font-size:13px;color:#6f7b69;margin:7px 0}
+.tipicon{float:right;color:#8b9b7e;font-size:24px}
+.small{font-size:12px!important;color:#879181;line-height:1.6}
+
+/* ---------- Table ---------- */
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+th{font-size:10px;letter-spacing:1px;font-weight:600;background:#fafbf9;color:#8b948a;padding:13px 22px;border-block:1px solid var(--line)}
+td{padding:16px 22px;border-bottom:1px solid #f0f2ee;font-size:13px;color:#687469}
+td b{color:#354137}td small{font-size:11px;color:#959d92}
+.brandmark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#edf4ea;color:var(--green);font-weight:700;margin-right:9px}
+.status{color:#5f8350;font-size:11px;font-weight:600;background:#eaf4e3;border-radius:20px;padding:5px 10px}
+.rowaction{border:0;background:transparent;color:#6c7b67;font-size:12px;margin-left:6px;padding:5px 7px;min-height:36px}
+.empty-state{text-align:center;padding:30px 15px;color:#82907d;font-size:14px}
+.empty-state h3{color:#3d5239;font:700 20px Manrope;margin:10px 0}
+.empty-state button{margin-top:14px}
+.chartempty{height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:repeating-linear-gradient(0deg,#fff,#fff 48px,#f1f4ed 49px,#fff 50px);text-align:center;padding:0 12px}
+.chartempty b{color:#4e6546;margin-bottom:9px}
+.chartempty span{font-size:13px;color:#8b9586;max-width:290px}
+.chartempty button{margin-top:15px}
+footer{display:flex;justify-content:space-between;font-size:11px;color:#a1a89d;padding:24px 1px}
+
+/* ---------- Dialog ---------- */
+dialog{width:min(560px,94vw);padding:0;border:1px solid var(--line);border-radius:20px;color:var(--ink);box-shadow:0 24px 80px #18362640;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#10201866;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+form{padding:4px 24px 25px}
+form .cardhead{padding:20px 0 0}
+.close{background:#f1f4ee;border-radius:50%;border:0;font-size:24px;line-height:1;color:#6f7c69;min-width:40px;min-height:40px}
+.formintro{font-size:14px;color:#819078;margin:8px 0 22px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-size:13px;font-weight:500;color:#51644a;display:flex;flex-direction:column;gap:8px}
+label input,label select{width:100%;max-width:100%;border:1px solid #dbe3d6;border-radius:12px;padding:12px;font-size:15px;background-color:#fdfefc;color:#2f4128;min-height:46px;-webkit-appearance:none;appearance:none}
+label input:focus,label select:focus{outline:2px solid #8fbd9d;outline-offset:1px;border-color:transparent}
+label[hidden]{display:none}.wide{grid-column:1/-1}
+.save{width:100%;margin-top:10px}
+#form-error{font-size:13px;color:#ad3b34;margin-top:8px}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#1f3a2a;color:#fff;padding:14px 22px;border-radius:14px;display:none;z-index:20;font-size:14px;box-shadow:0 10px 30px #0003}
+#demo-banner{background:#fff3d9;color:#87703d;border:1px solid #eadcb9;border-radius:12px;margin-bottom:20px;padding:12px 18px;font-size:13px}
+button:focus-visible,a:focus-visible{outline:3px solid #a2bc70;outline-offset:3px}
+
+/* ---------- Large + tablet ---------- */
+@media(min-width:1600px){main{padding-inline:65px}}
+@media(max-width:1100px){aside{width:185px;padding-inline:17px}main{margin-left:185px;padding-inline:25px}.middle{grid-template-columns:1.7fr 1fr}.stats{gap:10px}.stat{padding:18px 15px}.stat-icon{display:none}.stat-value{font-size:25px}.cardhead{padding:20px}.heading p{max-width:390px}.insight{padding:22px}}
+
+/* =====================================================
+   PHONE  (iPhone 16 Pro Max ≈ 430 × 932, Dynamic Island)
+   ===================================================== */
+@media(max-width:800px){
+  /* Top app bar */
+  aside{position:sticky;top:0;z-index:8;width:100%;height:auto;display:flex;align-items:center;padding:calc(10px + var(--safe-t)) calc(18px + var(--safe-r)) 10px calc(18px + var(--safe-l));border:0;border-bottom:1px solid #e6ebe5cc;background:none}
+  aside:before{content:'';position:absolute;inset:0;z-index:-1;background:#f5f8f3e6;-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
+  .logo{font-size:23px}.logo img{width:34px;height:34px}
+  .navlabel,.sidebar-bottom{display:none}
+
+  main{margin-left:0;padding:0 calc(16px + var(--safe-r)) calc(118px + var(--safe-b)) calc(16px + var(--safe-l))}
+
+  /* Utility row */
+  header{height:auto;min-height:52px;border:0;padding-top:4px;gap:8px}
+  header>span{font-size:12px;letter-spacing:.3px}
+  header>div{gap:2px}
+  .avatar{display:none}
+  .textbutton{min-height:44px;padding:10px 12px;font-size:14px;color:var(--green);font-weight:600;background:#e9f1e5;border-radius:12px;margin-left:6px}
+  .export-label{font-size:14px}
+
+  /* Heading */
+  .heading{flex-wrap:wrap;margin:14px 0 20px;gap:0}
+  .heading>div{width:100%}
+  .heading h1{font-size:31px;letter-spacing:-1.2px;margin:8px 0 8px}
+  .heading p{font-size:15px;max-width:none}
+  .eyebrow{font-size:10px}
+  .heading #add{display:none}
+
+  .monthbar{justify-content:space-between;margin:0 0 12px;padding:0 2px}
+  .monthbar label{font-size:13px}
+  .monthbar select{min-height:44px;font-size:15px;border-radius:12px;padding-inline:16px 36px;max-width:60%}
+
+  /* Stats: hero card + 3 compact tiles */
+  .stats{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .stat{padding:16px;border-radius:18px}
+  .stat:first-child{grid-column:1/-1;background:linear-gradient(145deg,#2a7a55,#154d35);border:0;color:#fff;padding:22px 20px;box-shadow:0 12px 28px #154d3540;overflow:hidden}
+  .stat:first-child:after{content:'';position:absolute;right:-30px;bottom:-50px;width:150px;height:150px;border-radius:50%;background:#ffffff12}
+  .stat:first-child .stat-label,.stat:first-child small{color:#c3e2cd}
+  .stat:first-child .stat-value{font-size:42px;margin:10px 0 6px;color:#fff}
+  .stat:first-child .stat-value span{color:#b9dcc4;font-size:15px}
+  .stat:first-child .stat-icon{display:block;background:#ffffff20;color:#fff;right:16px;top:16px}
+  .stat:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:16px 18px}
+  .stat:last-child .stat-label{grid-row:1}
+  .stat:last-child small{grid-row:2;margin:0}
+  .stat:last-child .stat-value{grid-column:2;grid-row:1/3;margin:0;text-align:right}
+  .stat-icon{display:none}
+  .stat-label{font-size:13px}
+  .stat-value{font-size:26px;margin:10px 0 6px}
+  .stat small{display:block;line-height:1.45;font-size:12px}
+
+  /* Cards */
+  .middle,.bottomgrid{grid-template-columns:1fr;gap:14px}
+  .bottomgrid{margin-block:14px}
+  .card,.tip,.insight{border-radius:18px}
+  .cardhead{flex-wrap:wrap;padding:18px 18px 14px}
+  .comparison .cardhead{align-items:flex-start}
+  .comparison select{width:100%;min-height:46px;font-size:15px;border-radius:12px}
+  .cardhead p{font-size:14px}
+  #chart{padding:2px 18px 14px;min-height:0}
+  .barrow{grid-template-columns:76px minmax(0,1fr) 68px;gap:10px;margin:14px 0;font-size:13px}
+  .barrow b{white-space:nowrap}
+  .bartrack{height:26px}
+  .chart-note{padding:13px 18px;line-height:1.55}
+  .insight{padding:22px}
+  .insight h3{font-size:28px;margin-top:16px}
+  .insight p,.tip p{font-size:14px}
+  #current{padding-inline:18px}
+  .tank>div{min-width:0}.tank b{overflow-wrap:anywhere}
+  .finish{flex-shrink:0}
+  .tip{padding:20px}
+
+  /* History as cards */
+  .history .tablewrap{overflow:visible}
+  .history table,.history tbody{display:block;width:100%;white-space:normal}
+  .history thead{display:none}
+  .history tr{display:grid;grid-template-columns:1fr 1fr;margin:0 14px 12px;padding:16px;border:1px solid var(--line);border-radius:16px;gap:14px 12px;background:#fcfdfb}
+  .history td{display:block;border:0;padding:0;font-size:15px;min-width:0;overflow-wrap:anywhere}
+  .history td:before{content:attr(data-label);display:block;color:#899280;font-size:11px;letter-spacing:.4px;margin-bottom:4px}
+  .history td[data-label="Date"]{grid-column:1/-1;font-size:13px;color:#84907c}
+  .history td[data-label="Date"]:before,.history td[data-label="Petrol brand"]:before,.history td[data-label="Status / actions"]:before{display:none}
+  .history td[data-label="Petrol brand"]{grid-column:1/-1;font-size:17px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+  .history td[data-label="Petrol brand"] br{display:none}
+  .history td[data-label="Petrol brand"] small{margin-left:10px;font-size:12px}
+  .history td[data-label="Efficiency"] b{color:var(--green)}
+  .history td[data-label="Status / actions"]{grid-column:1/-1;display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+  .history .status{margin-right:auto;font-size:12px}
+  .history .rowaction{min-height:44px;padding:8px 16px;font-size:14px;margin:0;border:1px solid #dce5d7;border-radius:12px;background:#fff}
+  .history .rowaction[data-delete]{color:#a0493f}
+  .brandmark{width:34px;height:34px;border-radius:11px}
+  .empty-state{padding:24px 18px}
+
+  /* Floating bottom navigation with raised "+" button */
+  .page-navigation{position:fixed;left:calc(12px + var(--safe-l));right:calc(12px + var(--safe-r));bottom:calc(10px + var(--safe-b));z-index:10;display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);align-items:center;gap:6px;padding:8px 10px;background:#ffffffe8;-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border:1px solid #e3eadf;border-radius:26px;box-shadow:0 10px 34px #1c28262e}
+  .page-navigation .nav{flex-direction:column;justify-content:center;gap:4px;width:100%;min-width:0;min-height:54px;margin:0;padding:7px 8px;border-radius:18px;font-size:12px;line-height:1.2;text-align:center}
+  .page-navigation .nav svg{width:23px;height:23px}
+  .page-navigation .nav.active{background:var(--green-soft);color:var(--green)}
+  .nav-add{display:grid;place-items:center;justify-self:center;width:58px;height:58px;margin-top:-30px;border:4px solid var(--bg);border-radius:50%;background:linear-gradient(180deg,#2f8259,var(--green-deep));color:#fff;box-shadow:0 8px 20px #154d3550}
+  .nav-add svg{width:26px;height:26px}
+  html{scroll-padding-bottom:calc(110px + var(--safe-b))}
+
+  footer{flex-direction:column;gap:6px;padding:12px 2px 0;text-align:center}
+  #toast{bottom:calc(96px + var(--safe-b));width:max-content;max-width:calc(100vw - 32px);text-align:center;line-height:1.5}
+  #demo-banner{line-height:1.6}#demo-banner .textbutton{display:block;background:none;margin:2px 0 0;padding:8px 0}
+
+  /* Form as a bottom sheet */
+  dialog{width:100%;max-width:none;margin:auto 0 0;max-height:min(92dvh,calc(100dvh - var(--safe-t) - 12px));border:0;border-radius:26px 26px 0 0;animation:sheet .28s cubic-bezier(.2,.9,.25,1)}
+  dialog::backdrop{animation:fade .25s ease}
+  form{padding:0 20px calc(22px + var(--safe-b))}
+  form:before{content:'';display:block;width:42px;height:5px;border-radius:3px;background:#d8dfd3;margin:10px auto 0}
+  form .cardhead{position:sticky;top:0;z-index:1;background:#fff;padding:12px 0 8px;flex-wrap:nowrap}
+  .fields{grid-template-columns:1fr;gap:16px}.fields .wide{grid-column:auto}
+  label{font-size:14px}
+  label input,label select{font-size:16px;min-height:50px;border-radius:14px}
+  .save{min-height:52px;font-size:16px;border-radius:14px}
+}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* Smaller phones (iPhone SE / mini) */
+@media(max-width:380px){
+  main{padding-inline:12px}
+  .stat:first-child .stat-value{font-size:36px}
+  .stat-value{font-size:23px}
+  .heading h1{font-size:27px}
+  .barrow{grid-template-columns:66px minmax(0,1fr) 62px;font-size:12px}
+  .tank{flex-wrap:wrap}.tank .finish{width:100%}
+  header>span{display:none}
+}
+/* Landscape phones: keep the nav compact */
+@media(max-width:950px) and (max-height:500px) and (orientation:landscape){
+  .page-navigation .nav{min-height:44px;flex-direction:row;justify-content:center}
+  .nav-add{margin-top:-18px;width:48px;height:48px}
+  aside{position:static}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Brand evidence and next-refill cards */
+.analytics-grid { margin-bottom: 20px; }
+.brand-result { display:flex; justify-content:space-between; gap:12px; padding:13px 0; border-bottom:1px solid #e4ebe2; }
+.brand-result small { display:block; margin-top:4px; font-size:12px; color:#64736a; }
+.brand-metrics { text-align:right; flex-shrink:0; }
+.next-card h3 { font-size:24px; margin:12px 0; color:#236b49; }
+.next-card p { line-height:1.6; }
+
+/* Mobile layout refinements: fluid sizing, Safari-safe controls and readable analytics. */
+#brand-summary,#next-brand{padding:0 24px 16px;min-width:0;overflow-wrap:anywhere}
+.brand-result>div{min-width:0;overflow-wrap:anywhere}
+.brand-metrics{flex-shrink:1}
+.barrow{grid-template-columns:minmax(0,88px) minmax(0,1fr) minmax(0,90px)}
+.barrow>span,.barrow>b{min-width:0;overflow-wrap:anywhere}
+.barrow b{white-space:normal}
+.cardhead>div,.fields>label{min-width:0}
+@media(max-width: 950px){
+  .middle,.bottomgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:800px), (max-width:950px) and (max-height:500px) and (orientation:landscape){
+  aside{position:relative;top:auto;width:100%;height:auto;padding:calc(12px + var(--safe-t)) calc(16px + var(--safe-r)) 12px calc(16px + var(--safe-l));background:var(--bg);border:0;z-index:8}
+  .navlabel,.sidebar-bottom,.avatar{display:none}
+  main{margin:0;width:100%;padding:0 calc(14px + var(--safe-r)) calc(100px + var(--safe-b)) calc(14px + var(--safe-l))}
+  header{height:auto;min-height:48px;flex-wrap:wrap;gap:4px;padding:0;border:0}
+  header>div{margin-left:auto;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .textbutton{margin-left:0;min-height:44px;padding:8px 12px}
+  .heading{margin:12px 0 18px}.heading h1{font-size:clamp(25px,7vw,34px)}
+  .heading #add{display:none}
+  .monthbar{flex-wrap:wrap;justify-content:space-between;gap:6px}
+  .monthbar select,.comparison select{font-size:16px;min-width:0;max-width:100%}
+  .monthbar select{flex:1 1 140px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat{padding:14px;overflow-wrap:anywhere}.stat-value{font-size:clamp(20px,5.5vw,28px)}
+  .stat:last-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+  .stat:last-child .stat-value{overflow-wrap:anywhere}
+  .cardhead{padding:16px;gap:10px}.cardhead h2{font-size:17px}
+  #brand-summary,#next-brand{padding:0 16px 14px}
+  .brand-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:14px 0;align-items:start}
+  .brand-result small{line-height:1.55}.brand-metrics b{font-size:15px}
+  #chart{padding:0 16px 14px}.barrow{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;margin:16px 0}
+  .barrow>span{grid-column:1;grid-row:1}.barrow>b{grid-column:2;grid-row:1;text-align:right;align-self:start}
+  .bartrack{grid-column:1/-1;grid-row:2;height:12px;border-radius:8px;overflow:hidden;background:#edf2eb}
+  .bar{border-radius:8px}.chart-note{padding:12px 16px;overflow-wrap:anywhere}
+  .history tr{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 10px 10px;padding:12px;gap:12px}
+  .history td[data-label="Status / actions"]{gap:6px}.history .rowaction{padding:8px 12px}
+  .page-navigation{position:fixed;left:calc(8px + var(--safe-l));right:calc(8px + var(--safe-r));bottom:calc(6px + var(--safe-b));display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);z-index:10;align-items:center;gap:4px;padding:6px 8px;background:#fffffff5;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 26px #1c28262e}
+  .page-navigation .nav{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:52px;margin:0;padding:5px;font-size:12px;text-align:center}
+  .nav-add{display:grid;place-items:center;justify-self:center;width:54px;height:54px;margin-top:-20px;border:3px solid var(--bg);border-radius:50%;background:var(--green);color:white}.nav-add svg{width:25px;height:25px}
+  dialog{position:fixed;inset:auto 0 0;width:100%;max-width:100%;margin:0;max-height:90vh;max-height:calc(100dvh - var(--safe-t) - 12px);border-radius:22px 22px 0 0;overflow-y:auto}
+  form{padding:0 calc(16px + var(--safe-r)) calc(18px + var(--safe-b)) calc(16px + var(--safe-l))}
+  .fields{grid-template-columns:minmax(0,1fr)}.fields .wide{grid-column:auto}
+  label input,label select{font-size:16px;min-width:0;width:100%;min-height:48px}
+  input[type=date]{display:block;min-width:0;max-width:100%}input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
+  .close{min-width:44px;min-height:44px}.save{min-height:50px}
+  .chartempty{height:auto;min-height:160px}.chartempty button{white-space:normal}
+  footer{padding-bottom:10px}
+}
+@media(max-width:360px){
+  main{padding-inline:calc(10px + var(--safe-l)) calc(10px + var(--safe-r))}
+  .stats{gap:8px}.stat{padding:12px}.stat:last-child{grid-template-columns:minmax(0,1fr)}
+  .stat:last-child .stat-value{grid-column:1;grid-row:2;text-align:left}.stat:last-child small{grid-row:3}
+  .brand-result{grid-template-columns:minmax(0,1fr)}.brand-metrics{text-align:left}
+  .history td[data-label="Status / actions"] .status{flex-basis:100%;margin-right:0}
+}
+
+.range-controls{display:flex;flex-wrap:wrap;gap:8px;min-width:0}.range-controls label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:inherit;min-width:0}.range-controls select{max-width:100%;width:100%;font-size:16px}.range-controls label{flex:1 1 88px}@media(max-width:600px){.range-controls{width:100%}}
+
+/* Weighted evidence controls */
+.range-controls [hidden]{display:none!important}.range-controls input{width:100%;min-width:0;font-size:16px;box-sizing:border-box}.evidence-progress{display:block;width:100%;height:7px;margin:7px 0 3px;accent-color:var(--green);border:0;border-radius:8px;overflow:hidden}.evidence-progress::-webkit-progress-bar{background:#e5ece3;border-radius:8px}.evidence-progress::-webkit-progress-value{background:var(--green);border-radius:8px}.brand-result>div{min-width:0;overflow-wrap:anywhere}.range-controls label{min-width:0}.range-controls select{max-width:100%}
+
+</style></head><body><aside><a class="logo" href="#" aria-label="Fuelwise home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiMxZjZiNDkiLz48cGF0aCBkPSJNMTIgMzZWMTJoMTh2MjRNMTAgMzZoMjNNMTYgMTZoMTB2MTBIMTZ6TTMwIDIwaDRsNCA1djhxMCA0LTQgNHQtNC00IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" alt="" width="40" height="40"><span>fuelwise<span class="dot">.</span></span></a><div class="navlabel">YOUR WORKSPACE</div><nav class="page-navigation" aria-label="Main navigation"><button class="nav active" data-page="dashboard" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></button><button type="button" class="nav-add" id="nav-add" aria-label="Log a fill-up" title="Log a fill-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="nav" data-page="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Fuel history</span></button></nav><div class="sidebar-bottom"><div class="smallcar">▱</div><b>Your car, better understood.</b><p>A little tracking.<br>A lot more insight.</p><span class="localbadge">◉ Saved on this device</span></div></aside><main><header><span>Personal fuel tracker</span><div><button class="textbutton" id="import">Import</button><button class="textbutton" id="export"><span aria-hidden="true">↥ </span><span class="export-label">Export backup</span></button><span class="avatar">JC</span></div></header><section class="heading"><div><div class="eyebrow">GO FURTHER, FILL SMARTER</div><h1 id="page-title">Your fuel, at a glance<span>.</span></h1><p>Every fill-up tells a story. Find out which petrol takes you further.</p></div><button class="primary" id="add">＋ Log a fill-up</button></section><div id="demo-banner" hidden></div><div class="monthbar"><label for="month-filter">Fuel logged &amp; spend for</label><select id="month-filter" aria-label="Choose month for fuel logged and fuel spend"></select></div><section class="stats" id="stats"></section><div id="dashboard"><section class="middle"><article class="card comparison"><div class="cardhead"><div><h2>Which brand goes further?</h2><p>Estimated driving distance for the same amount of petrol</p></div><div class="range-controls"><label>Fuel grade<select id="grade-filter" aria-label="Filter comparison by fuel grade"><option>RON 95</option><option>RON 97</option><option>RON 98</option><option>Diesel</option><option>Other</option></select></label><label>Driving condition<select id="condition-filter"><option value="all">All conditions</option><option value="city">City</option><option value="highway">Highway</option><option value="mixed">Mixed</option><option value="unknown">Unknown</option></select></label><label>Measurement<select id="quality-filter"><option value="all">All records</option><option value="verified">Full-to-full, measured, unmixed</option></select></label><label>Refill amount<select id="range-volume" aria-label="Refill amount"><option id="auto-volume" value="auto" selected>Auto · average refill</option><option value="20">20 L</option><option value="30">30 L</option><option value="35">35 L</option><option value="40">40 L</option><option value="45">45 L</option><option value="50">50 L</option><option value="60">60 L</option><option value="custom">Custom amount</option></select></label><label id="custom-volume-label" hidden>Custom litres<input id="custom-volume" type="number" inputmode="decimal" min="0.01" max="10000" step="0.01" value="40"></label></div></div><div id="chart"></div><div class="chart-note" id="range-note"></div></article><article class="insight"><div class="insight-label">✧ &nbsp; THE FUELWISE TAKE</div><div id="insight"></div><div class="insight-bottom">YOUR DRIVE. YOUR DATA.</div></article></section><section class="bottomgrid analytics-grid"><article class="card"><div class="cardhead"><div><h2>Brand performance summary</h2><p>All brands, including those you have not tested</p></div></div><div id="brand-summary"></div><p class="chart-note">Adjusted range blends cumulative distance per measured or estimated litre with your overall grade average (two typical tanks of prior weight). Candidate minimum: 3 records, 90 L and 900 km. Collection target: 5 records, 150 L and 1,500 km. All three thresholds must be met. These are collection heuristics, not statistical guarantees. Approximate 95% intervals use tank-level ratio variability; they assume independent comparable intervals and are not adjusted for multiple comparisons. CV measures variation in individual tank efficiency. Outliers use median absolute deviation and remain included. Cost estimates assume the recorded purchase unit price applies to fuel used.</p></article><article class="card next-card"><div class="cardhead"><div><h2>Next refill suggestion</h2><p>Balance your driving data</p></div></div><div id="next-brand"></div><p class="chart-note">Keep routes, fuel level, tyre pressure and driving habits comparable. Do not run the tank dry.</p></article></section><section class="bottomgrid"><article class="card current"><div class="cardhead"><h2>On the road</h2><span class="tag">Current tanks</span></div><div id="current"></div></article><article class="tip"><span class="tipicon">◎</span><h3>A fairer fuel comparison</h3><p>Use the same car and fuel grade, with similar routes and driving habits. Compare several tanks before choosing a favourite.</p><p class="small">For existing records, start and finish at a similar fuel level. Full-to-full refuelling is more accurate: the next full refill measures fuel used since the previous full refill. This app cannot automatically identify full refills or mixed brands from existing records. Never run the tank dry.</p></article></section></div><section class="card history"><div class="cardhead"><div><h2 id="history-title">Recent fill-ups</h2><p>Your journey, one tank at a time.</p></div><button class="textbutton" id="viewall">View all records</button></div><div class="tablewrap"><table><thead><tr><th>DATE</th><th>PETROL BRAND</th><th>FUEL</th><th>DISTANCE</th><th>COST</th><th>STATUS / ACTIONS</th></tr></thead><tbody id="records"></tbody></table></div><div id="empty"></div></section><footer><span>Made for the miles ahead.</span><span>Fuelwise · Your personal petrol journal</span></footer></main><dialog id="modal"><form id="record-form"><div class="cardhead"><h2 id="modal-title">Log a fill-up</h2><button type="button" class="close" id="close" aria-label="Close">×</button></div><p class="formintro">Start tracking a tank, or add a completed one.</p><input type="hidden" id="record-id"><div class="fields"><label>Date<input type="date" id="date" required></label><label>Petrol brand<select id="brand"><option>Petronas</option><option>Shell</option><option>Petron</option><option>Caltex</option><option>BHPetrol</option><option>Other</option></select></label><label id="custom-label" hidden>Other brand name<input id="custom" maxlength="50"></label><label>Fuel grade<select id="grade"><option>RON 95</option><option>RON 97</option><option>RON 98</option><option>Diesel</option><option>Other</option></select></label><label>Litres filled (L)<input inputmode="decimal" type="number" id="litres" min="0.01" max="10000" step="0.01" required placeholder="e.g. 35.00"></label><label>Total cost (RM) · optional<input inputmode="decimal" type="number" id="cost" min="0" step="0.01" placeholder="e.g. 71.75"></label><label>Status<select id="status"><option value="active">In progress</option><option value="complete">Completed</option></select></label><label id="km-label" hidden>Distance driven on this fuel (km)<input inputmode="decimal" type="number" id="km" min="0.1" max="100000" step="0.1" placeholder="e.g. 450"></label><label>Driving condition<select id="condition"><option value="unknown">Unknown</option><option value="city">City</option><option value="highway">Highway</option><option value="mixed">Mixed</option></select></label><label>Refill type<select id="refill"><option value="unknown">Unknown</option><option value="full">Full</option><option value="partial">Partial</option></select></label><label>Fuel level after starting refill<select id="startLevel"><option value="unknown">Unknown</option><option value="full">Full</option><option value="half">About half</option><option value="other">Other</option></select></label><label>Fuel level after ending refill<select id="endLevel"><option value="unknown">Unknown</option><option value="full">Full</option><option value="half">About half</option><option value="other">Other</option></select></label><label>Mixed brands during interval?<select id="mixed"><option value="unknown">Unknown</option><option value="no">No</option><option value="yes">Yes</option></select></label><label>Measured fuel used (L) · optional<input id="usedLitres" type="number" min="0.01" max="10000" step="0.01" inputmode="decimal"></label><p class="small wide">For a full-to-full interval with no intermediate refills, enter litres added at the next full refill as measured fuel used. Keep the original purchased litres unchanged. Do not enter a guess.</p><label class="wide">Notes · optional<input id="notes" maxlength="300" placeholder="e.g. Mostly city driving"></label></div><p class="small">Enter the distance driven since this fill-up. A similar starting and ending fuel level gives a better estimate.</p><div id="form-error" role="alert"></div><button class="primary save" type="submit">Save record</button></form></dialog><input type="file" accept="application/json,.json" id="file" hidden><div id="toast" role="status"></div><script>
+/* Read-only analytics: never modifies records or browser storage. */
+(function(root){
+ const standard=['Petronas','Shell','Petron','Caltex','BHPetrol'];
+ const key=s=>String(s||'').trim().toLowerCase();
+ const minimum={count:3,litres:90,km:900},target={count:5,litres:150,km:1500};
+ const progress=(r,t)=>Math.min(r.count/t.count,r.litres/t.litres,r.km/t.km);
+ const validLitres=r=>Number.isFinite(r.litres)&&r.litres>0;
+ function analyse(records,grade,condition='all',quality='all'){
+  const source=records; records=records.filter(r=>r.status==='active'||((condition==='all'||(r.condition||'unknown')===condition)&&(quality==='all'||(r.refill==='full'&&r.startLevel==='full'&&r.endLevel==='full'&&r.mixed==='no'&&Number.isFinite(r.usedLitres)&&r.usedLitres>0))));
+  const fuel=r=>Number.isFinite(r.usedLitres)&&r.usedLitres>0?r.usedLitres:r.litres;
+  const median=x=>{const y=[...x].sort((a,b)=>a-b),m=Math.floor(y.length/2);return y.length%2?y[m]:(y[m-1]+y[m])/2};
+  const brands=new Map(standard.map(b=>[key(b),b]));
+  for(const r of source) if(key(r.brand)&&!brands.has(key(r.brand))) brands.set(key(r.brand),r.brand.trim());
+  const rows=[...brands].map(([id,brand])=>({id,brand,count:0,km:0,litres:0,active:0,samples:[],costKm:0,costTotal:0,costCount:0}));
+  const lookup=new Map(rows.map(r=>[r.id,r]));
+  for(const r of records){if(r.grade!==grade)continue;const a=lookup.get(key(r.brand));if(!a)continue;
+   if(r.status==='active'){a.active++;continue;}
+   if(r.status!=='complete'||!Number.isFinite(r.km)||r.km<=0||!validLitres(r))continue;
+   a.count++;a.km+=r.km;a.litres+=fuel(r);a.samples.push({id:r.id,km:r.km,l:fuel(r),eff:r.km/fuel(r)});
+   if(Number.isFinite(r.cost)&&r.cost>0){a.costKm+=r.km;a.costTotal+=r.cost*fuel(r)/r.litres;a.costCount++;}
+  }
+  const total=rows.reduce((s,r)=>s+r.count,0),litres=rows.reduce((s,r)=>s+r.litres,0),km=rows.reduce((s,r)=>s+r.km,0),baseline=litres?km/litres:null,priorLitres=total?2*litres/total:0;
+  const fills=records.filter(r=>r.grade===grade&&validLitres(r)&&['active','complete'].includes(r.status));
+  const averageRefill=fills.length?Math.round(fills.reduce((s,r)=>s+r.litres,0)/fills.length*100)/100:40;
+  for(const r of rows){
+   r.eff=r.count?r.km/r.litres:null;
+   r.score=r.count?(r.km+baseline*priorLitres)/(r.litres+priorLitres):null;
+   r.eligible=progress(r,minimum)>=1;r.progress=progress(r,target);
+   const n=r.count, x=r.samples.map(s=>s.eff);r.cost100=r.costKm?100*r.costTotal/r.costKm:null;
+   r.cv=null;r.low=null;r.high=null;r.outliers=[];
+   if(n>=2){const mean=x.reduce((s,v)=>s+v,0)/n;const sd=Math.sqrt(x.reduce((s,v)=>s+(v-mean)**2,0)/(n-1));r.cv=100*sd/mean;
+   const se=Math.sqrt(n/(n-1)*r.samples.reduce((s,v)=>s+(v.km-r.eff*v.l)**2,0))/r.litres;
+   const t=[0,0,12.706,4.303,3.182,2.776,2.571,2.447,2.365,2.306,2.262][n]|| (n<30?2.262:2.045);r.low=Math.max(0,r.eff-t*se);r.high=r.eff+t*se;}
+   if(n>=5){const med=median(x),mad=median(x.map(v=>Math.abs(v-med)));r.outliers=r.samples.filter(v=>mad>0?Math.abs(v.eff-med)/(1.4826*mad)>3.5:Math.abs(v.eff-med)>Math.max(.1,med*.15));}
+   r.level=!r.count?'No data':!r.eligible?'Limited':r.progress<1?'Building':'Better sampled';
+  }
+  rows.sort((a,b)=>(b.score??-1)-(a.score??-1)||b.progress-a.progress||a.brand.localeCompare(b.brand));
+  const eligible=rows.filter(r=>r.eligible),leader=eligible[0]||null,runnerUp=eligible[1]||null;
+  const pending=rows.filter(r=>r.active>0);
+  let next=[...rows].filter(r=>!r.active).sort((a,b)=>a.progress-b.progress||a.count-b.count||a.litres-b.litres||a.km-b.km||a.brand.localeCompare(b.brand))[0]||null;
+  const balanced=rows.every(r=>r.progress>=1);const clear=!!(leader&&runnerUp&&rows.every(r=>r.progress>=1&&r.low!==null)&&eligible.filter(r=>r!==leader).every(r=>leader.low>r.high)&&leader.eff>=runnerUp.eff);
+  if(balanced&&leader&&runnerUp){next=[leader,runnerUp].sort((a,b)=>(b.high-b.low)-(a.high-a.low)||a.count-b.count)[0];}
+  return {clear,rows,total,baseline,leader,runnerUp,next,pending,balanced:rows.every(r=>r.progress>=1),averageRefill,hasRefills:fills.length>0,minimum,target};
+ }
+ root.FuelAnalytics={analyse};
+ if(typeof module!=='undefined')module.exports={analyse};
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script><script>
+const $=id=>document.getElementById(id),KEY='fuelwise.records.v1';let records=[],demo=false,page='dashboard';const thisMonth=()=>new Date().toLocaleDateString('en-CA').slice(0,7);let month=thisMonth();const monthName=(m,long)=>m==='all'?'All time':new Date(m+'-15T12:00:00').toLocaleDateString('en-GB',{month:long?'long':'short',year:'numeric'});try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch{records=[]}const colors={Petronas:'#269e94',Shell:'#d4ae39',Petron:'#486f9f',Caltex:'#bb675e',BHPetrol:'#d89148'};const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const number=(n,d=1)=>Number(n).toLocaleString('en-MY',{maximumFractionDigits:d,minimumFractionDigits:d});const sum=(a,k)=>a.reduce((t,r)=>t+Number(r[k]||0),0);function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3000)}function save(){try{localStorage.setItem(KEY,JSON.stringify(records));return true}catch{toast('Storage is unavailable. Export a backup before leaving.');return false}}function comparisonGrade(){return $('grade-filter').value}function renderComparison(){
+ const grade=comparisonGrade(),a=FuelAnalytics.analyse(records,grade,$("condition-filter").value,$("quality-filter").value),g=a.rows.filter(r=>r.count),mode=$('range-volume').value;
+ $('custom-volume-label').hidden=mode!=='custom';
+ $('auto-volume').textContent=`Auto · ${number(a.averageRefill,2)} L${a.hasRefills?' average':' default'}`;
+ const custom=Number($('custom-volume').value),volume=mode==='auto'?a.averageRefill:mode==='custom'?(Number.isFinite(custom)&&custom>=0.01&&custom<=10000?custom:a.averageRefill):Number(mode);
+ const volumeText=number(volume,2).replace(/\.?0+$/,'');
+ const range=r=>number(r.eff*volume,0),adjusted=r=>number(r.score*volume,0),max=Math.max(1,...g.map(r=>r.score*volume));
+ $('range-note').textContent=`Estimated km for ${volumeText} L. Bars and ranking use adjusted estimates. Measured fuel used takes precedence; otherwise purchased litres are a proxy.`;
+ $('chart').innerHTML=g.length?g.map(r=>`<div class="barrow"><span>${esc(r.brand)}<br><small>${r.count} records · ${r.level}</small></span><div class="bartrack"><div class="bar" style="width:${r.score*volume/max*100}%;background:${colors[r.brand]||'#317753'}"></div></div><b>${adjusted(r)} <small>km</small></b></div>`).join(''):`<div class="chartempty"><b>No completed tanks for ${esc(grade)}.</b><span>Log and complete a tank to start comparing.</span>${records.length?'':'<button class="textbutton" id="load-demo">Explore with sample data</button>'}</div>`;
+ $('load-demo')?.addEventListener('click',loadDemo);
+ const leader=a.leader,runner=a.runnerUp,provisional=g[0];
+ $('insight').innerHTML=leader?`<h3>${esc(leader.brand)}<br>${a.clear?"has a clearer observed lead.":"is the current candidate."}</h3><p><b>${range(leader)} km</b> estimated per ${volumeText} L, based on ${leader.count} records, ${number(leader.litres)} L and ${number(leader.km,0)} km.</p><p>${runner?`Adjusted range is ${number(Math.max(0,(leader.score-runner.score)*volume),0)} km ahead of ${esc(runner.brand)} (next eligible brand).`:'Only one brand meets the minimum evidence thresholds; no reliable comparison yet.'}</p><p class="small">Adjusted estimate: ${adjusted(leader)} km. ${a.clear?"Approximate intervals do not overlap for tested brands.":"A clear advantage has not been established."} Observational result, not proof of superior fuel.</p>`:provisional?`<h3>Too early to choose.</h3><p>${esc(provisional.brand)} leads provisionally. A candidate needs at least ${a.minimum.count} records, ${a.minimum.litres} L and ${number(a.minimum.km,0)} km.</p>`:`<h3>Start your comparison.</h3><p>Complete tanks using the same fuel grade to build your personal results.</p>`;
+ $('brand-summary').innerHTML=a.rows.map(r=>`<div class="brand-result"><div><b>${esc(r.brand)}</b><small>${r.count} completed · ${r.active} in progress</small><small>${number(r.km,0)} km logged · ${number(r.litres)} L</small><progress class="evidence-progress" value="${Math.min(1,r.progress)}" max="1" aria-label="${esc(r.brand)} collection target"></progress><small>${number(Math.min(1,r.progress)*100,0)}% of collection target</small></div><div class="brand-metrics"><b>${r.eff===null?'—':range(r)+' km'}</b><small>Adjusted: ${r.score===null?'—':adjusted(r)+' km'}</small><small>${r.level}</small><small>Approx. 95% interval: ${r.low===null?'Insufficient data':number(r.low*volume,0)+'–'+number(r.high*volume,0)+' km'}</small><small>Consistency (CV): ${r.cv===null?'—':number(r.cv)+'% (lower is better)'}</small><small>Cost: ${r.cost100===null?'—':'RM '+number(r.cost100,2)+' / 100 km · '+number(100/r.cost100,2)+' km/RM ('+r.costCount+' records)'}</small><small>${r.outliers.length} unusual records${r.outliers.length?' · retained in estimates':''}</small>${leader&&r.eligible&&r!==leader?`<small>${number(Math.max(0,(leader.score-r.score)*volume),0)} km behind candidate (adjusted)</small>`:''}</div></div>`).join('');
+ $('next-brand').innerHTML=a.pending.length?`<h3>Finish your current tank first</h3><p>${a.pending.map(r=>esc(r.brand)).join(', ')} still has a tank in progress for this grade. Complete it at a comparable fuel level before switching.</p>`:a.next?`<h3>${esc(a.next.brand)}</h3><p>${a.balanced?'All brands meet the collection targets. Retest a leading contender with wider uncertainty.':a.next.count===0?'No completed records for this brand yet.':'This brand has the lowest collection progress.'}</p><p>${a.next.count} records · ${number(a.next.litres)} L · ${number(a.next.km,0)} km logged.</p><p class="small">Suggested to balance evidence, not because it is proven to save fuel. Use ${esc(grade)} only if suitable for your vehicle.</p>`:'<p>No suggestion available.</p>';
+}function render(){let done=records.filter(r=>r.status==='complete'),km=sum(done,'km'),litres=sum(done,'litres');let months=[...new Set([thisMonth(),...records.map(r=>r.date.slice(0,7))])].sort().reverse();if(month!=='all'&&!months.includes(month))month=thisMonth();$('month-filter').innerHTML=months.map(m=>`<option value="${m}"${m===month?' selected':''}>${monthName(m,true)}</option>`).join('')+`<option value="all"${month==='all'?' selected':''}>All time</option>`;let mrec=month==='all'?records:records.filter(r=>r.date.slice(0,7)===month),mlabel=monthName(month),mcost=mrec.filter(r=>r.cost!==null&&r.cost!==undefined).length;$('stats').innerHTML=[['Total distance',number(km,0),'km','Across '+done.length+' completed tanks','↗'],['Average distance',done.length?number(km/done.length,0):'—','km','Actual distance per completed tank','◉'],['Fuel logged · '+mlabel,number(sum(mrec,'litres')),'L',mrec.length+' fill-up'+(mrec.length===1?'':'s')+(month==='all'?' recorded':' in '+mlabel),'♧'],['Fuel spend · '+mlabel,number(sum(mrec,'cost'),2),'RM',mcost?'From '+mcost+' record'+(mcost===1?'':'s')+' with a cost':'No costs logged','◷']].map(([label,v,unit,note,icon])=>`<div class="stat"><span class="stat-label">${label}</span><span class="stat-icon">${icon}</span><div class="stat-value">${v}<span>${unit}</span></div><small>${note}</small></div>`).join('');renderComparison();let active=records.filter(r=>r.status==='active');$('current').innerHTML=active.length?active.map(r=>`<div class="tank"><div><b>${esc(r.brand)} · ${esc(r.grade)}</b><p>${number(r.litres)} L filled · ${esc(r.date)}</p></div><button class="finish" data-finish="${esc(r.id)}">Finish tank</button></div>`).join(''):'<div class="empty-state">No tank in progress. Log your next fill-up to get rolling.</div>';const flagged=new Set([...new Set(records.map(r=>r.grade))].flatMap(g=>FuelAnalytics.analyse(records,g).rows.flatMap(r=>r.outliers.map(s=>s.id))));let sorted=[...records].sort((a,b)=>b.date.localeCompare(a.date));if(page==='dashboard')sorted=sorted.slice(0,5);$('records').innerHTML=sorted.map(r=>`<tr><td data-label="Date">${new Date(r.date+'T12:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}</td><td data-label="Petrol brand"><span class="brandmark" style="color:${colors[r.brand]||'#236b49'}">${esc(r.brand.charAt(0))}</span><b>${esc(r.brand)}</b><br><small>${esc(r.grade)} · ${esc(r.condition||'unknown')}</small></td><td data-label="Fuel">${number(r.litres)} L</td><td data-label="Distance">${r.status==='complete'?number(r.km,0)+' km':'—'}</td><td data-label="Cost">${r.cost===null?'—':'RM '+number(r.cost,2)}</td><td data-label="Status / actions">${flagged.has(r.id)?'<small>Unusual mileage · review</small>':''}<span class="status">${r.status==='complete'?'Completed':'In progress'}</span><button class="rowaction" data-edit="${esc(r.id)}">Edit</button><button class="rowaction" data-delete="${esc(r.id)}" aria-label="Delete record">Delete</button></td></tr>`).join('');$('empty').innerHTML=records.length?'':'<div class="empty-state"><h3>A fresh start for every fill-up.</h3><p>Log your petrol brand and litres. Finish the tank later to compare efficiency.</p><button class="primary" id="empty-add">＋ Log your first fill-up</button></div>';$('empty-add')?.addEventListener('click',()=>openForm());$('demo-banner').hidden=!demo;$('demo-banner').innerHTML='You’re exploring sample data. <button class="textbutton" id="leave-demo">Return to my records</button>';$('leave-demo')?.addEventListener('click',()=>{demo=false;records=JSON.parse(localStorage.getItem(KEY)||'[]');render()});$('dashboard').hidden=page!=='dashboard';$('history-title').textContent=page==='dashboard'?'Recent fill-ups':'All fill-ups';$('viewall').hidden=page!=='dashboard';$('page-title').innerHTML=page==='dashboard'?'Your fuel, at a glance<span>.</span>':'Your fuel history<span>.</span>';document.querySelectorAll('.nav').forEach(n=>{const active=n.dataset.page===page;n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')})}function showFields(){$('km-label').hidden=$('status').value!=='complete';$('km').required=$('status').value==='complete';$('custom-label').hidden=$('brand').value!=='Other';$('custom').required=$('brand').value==='Other'}function openForm(id,finish=false){if(demo){toast('Return to your records to add or edit fill-ups.');return}let r=records.find(r=>r.id===id);$('record-form').reset();$('record-id').value=r?.id||'';$('modal-title').textContent=finish?'Finish tank':r?'Edit fill-up':'Log a fill-up';$('date').value=r?.date||new Date().toLocaleDateString('en-CA');$('date').max=new Date().toLocaleDateString('en-CA');$('brand').value=r&&![...$('brand').options].some(o=>o.value===r.brand)?'Other':r?.brand||'Petronas';$('custom').value=r?.brand||'';for(let key of ['grade','litres','cost','km','notes'])if(r)$ (key).value=r[key]??'';for(const k of ['condition','refill','startLevel','endLevel','mixed'])$(k).value=r?.[k]||'unknown';$('usedLitres').value=r?.usedLitres??'';$('status').value=finish?'complete':r?.status||'active';$('form-error').textContent='';showFields();$('modal').showModal();if(finish)$('km').focus()}
+$('record-form').addEventListener('submit',e=>{e.preventDefault();let r={id:$('record-id').value||(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)),date:$('date').value,brand:$('brand').value==='Other'?$('custom').value.trim():$('brand').value,grade:$('grade').value,litres:Number($('litres').value),cost:$('cost').value===''?null:Number($('cost').value),status:$('status').value,km:$('status').value==='complete'?Number($('km').value):null,notes:$('notes').value.trim(),...Object.fromEntries(['condition','refill','startLevel','endLevel','mixed'].map(k=>[k,$(k).value])),usedLitres:$('usedLitres').value===''?null:Number($('usedLitres').value)};if(!r.brand||!r.date||!Number.isFinite(r.litres)||r.litres<=0||(r.status==='complete'&&(!Number.isFinite(r.km)||r.km<=0))){$('form-error').textContent='Please enter a valid brand, litres and completed distance.';return}let idx=records.findIndex(x=>x.id===r.id);if(idx<0)records.push(r);else records[idx]={...records[idx],...r};save();$('modal').close();render();toast('Fuel record saved')});$('brand').onchange=showFields;$('status').onchange=showFields;$('close').onclick=()=>$('modal').close();$('add').onclick=()=>openForm();$('nav-add').onclick=()=>openForm();$('grade-filter').onchange=render;$('condition-filter').onchange=renderComparison;$('quality-filter').onchange=renderComparison;$('range-volume').onchange=renderComparison;$('custom-volume').oninput=renderComparison;$('month-filter').onchange=e=>{month=e.target.value;render()};document.addEventListener('click',e=>{let t=e.target.closest('button');if(!t)return;if(t.dataset.page){page=t.dataset.page;render()}if(t.dataset.edit)openForm(t.dataset.edit);if(t.dataset.finish)openForm(t.dataset.finish,true);if(t.dataset.delete){if(demo){toast('Sample records are read-only.');return}if(confirm('Delete this fuel record?')){records=records.filter(r=>r.id!==t.dataset.delete);save();render();toast('Record deleted')}}});$('viewall').onclick=()=>{page='history';render()};function loadDemo(){if(records.length){toast('Sample data is available when your tracker is empty.');return}demo=true;records=[['Shell',36,453,74,'2026-11-21'],['Petronas',35,473,72,'2026-11-14'],['Caltex',32,390,66,'2026-11-07'],['Petron',34,439,70,'2026-10-29'],['Petronas',33,452,68,'2026-10-22']].map(([brand,litres,km,cost,date],i)=>({id:'sample-'+i,brand,litres,km,cost,date,grade:'RON 95',status:'complete',notes:''}));render()}
+$('export').onclick=()=>{if(demo){toast('Return to your records to export your data.');return}let blob=new Blob([JSON.stringify({app:'fuelwise',version:1,records},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fuelwise-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('import').onclick=()=>{if(demo){toast('Return to your records before importing.');return}$('file').click()};$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>5e6)throw Error();let data=JSON.parse(await f.text());if(data.app!=='fuelwise'||data.version!==1||!Array.isArray(data.records))throw Error();let incoming=data.records.map(r=>{if(typeof r.id!=='string'||typeof r.brand!=='string'||!r.brand.trim()||r.brand.length>50||typeof r.grade!=='string'||typeof r.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||isNaN(Date.parse(r.date))||!Number.isFinite(r.litres)||r.litres<=0||!['active','complete'].includes(r.status)||(r.status==='complete'&&(!Number.isFinite(r.km)||r.km<=0))||(r.cost!==null&&(!Number.isFinite(r.cost)||r.cost<0)))throw Error();return {...r,notes:typeof r.notes==='string'?r.notes.slice(0,300):''}});let ids=new Set(records.map(r=>r.id));let additions=incoming.filter(r=>{if(ids.has(r.id))return false;ids.add(r.id);return true});records.push(...additions);save();render();toast(additions.length+' records imported')}catch{toast('Invalid backup. Choose a valid Fuelwise JSON export.')}e.target.value=''};render();
+
+</script></body></html>
